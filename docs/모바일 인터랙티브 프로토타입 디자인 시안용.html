@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>캠프픽 | 캠핑·차박 큐레이션</title>
+<style>
+:root{--forest:#203930;--green:#395c4b;--sage:#e8efea;--sand:#f4f1e8;--ink:#202722;--muted:#6f7a72;--line:#e6e9e5;--white:#fff;--warn:#a96b24;--red:#b84c43}
+*{box-sizing:border-box}body{margin:0;background:#e9ece8;color:var(--ink);font-family:Inter,"Noto Sans KR",system-ui,-apple-system,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:480px;min-height:100dvh;margin:auto;background:var(--sand);position:relative;padding-bottom:88px;box-shadow:0 0 36px #18251d16}
+header{height:62px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;background:var(--sand);position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:850;letter-spacing:-.8px;color:var(--forest)}.brand span{color:#9a7045}.head-action{border:0;background:#fff;border-radius:50%;width:38px;height:38px}
+main{padding:0 18px 24px}.screen{display:none;animation:fade .18s ease}.screen.active{display:block}@keyframes fade{from{opacity:.6;transform:translateY(4px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--green);text-transform:uppercase}
+.hero{margin-top:8px;border-radius:24px;background:linear-gradient(135deg,#203930,#476754);color:white;padding:25px 22px;min-height:208px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff28;border-radius:50%;right:-48px;top:25px;box-shadow:0 0 0 20px #ffffff0c,0 0 0 42px #ffffff08}
+.hero h1{font-size:27px;line-height:1.22;letter-spacing:-1.1px;margin:13px 0 8px;max-width:250px}.hero p{font-size:13px;color:#d9e4dc;line-height:1.6;margin:0 0 18px}
+.btn-light{border:0;border-radius:14px;background:#fff;color:var(--forest);font-weight:800;padding:13px 17px;font-size:13px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 13px}.section-head h2{font-size:18px;margin:0;letter-spacing:-.5px}.section-head button{border:0;background:none;color:var(--green);font-size:12px;font-weight:700}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.mode-card{border:1px solid var(--line);border-radius:18px;background:#fff;padding:15px;text-align:left;min-height:112px}.mode-card .emoji{font-size:25px}.mode-card strong{display:block;margin-top:9px;font-size:15px}.mode-card small{color:var(--muted);font-size:11px}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 0 5px}.chip{border:1px solid #dce2dc;background:#fff;color:var(--green);border-radius:30px;padding:9px 14px;white-space:nowrap;font-size:12px;font-weight:700}.chip.active{background:var(--forest);color:white;border-color:var(--forest)}
+.feature-card{background:#fff;border-radius:18px;padding:14px;display:flex;gap:13px;align-items:center;border:1px solid var(--line);margin-bottom:10px}.thumb{width:82px;height:82px;border-radius:14px;background:linear-gradient(145deg,#d6dfd6,#9aaa96);display:grid;place-items:center;font-size:30px;flex-shrink:0}.feature-card h3{margin:0 0 5px;font-size:14px}.feature-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}.price{font-weight:850;color:var(--forest);font-size:15px;margin-top:7px}
+.page-title{font-size:24px;letter-spacing:-.8px;margin:13px 0 6px}.page-desc{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:13px}.field-label{font-size:13px;font-weight:800;display:block;margin-bottom:10px}.seg{display:grid;grid-template-columns:1fr 1fr;gap:7px}.seg button{border:1px solid var(--line);border-radius:12px;padding:12px;background:white;color:var(--muted);font-weight:700}.seg button.active{background:var(--sage);border-color:var(--green);color:var(--forest)}
+.stepper{display:flex;align-items:center;justify-content:space-between}.stepper button{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:20px}.stepper strong{font-size:20px}
+select,input[type=number],input[type=text]{width:100%;height:48px;border:1px solid #dfe5df;border-radius:12px;padding:0 13px;background:#fff;color:var(--ink);outline:none}input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #395c4b18}
+.form-row{margin:18px 0}.primary{width:100%;border:0;border-radius:15px;background:var(--forest);color:#fff;height:54px;font-weight:800;font-size:15px;margin-top:6px}.secondary{border:1px solid var(--green);background:#fff;color:var(--green);border-radius:12px;padding:10px 13px;font-weight:700}
+.notice{background:#fff5e7;border:1px solid #f0dfc6;border-radius:13px;padding:12px;color:#81551f;font-size:11px;line-height:1.6;margin:12px 0}
+.summary{background:var(--forest);color:white;border-radius:20px;padding:18px;margin:15px 0}.summary small{color:#cbd9ce}.summary strong{font-size:27px;display:block;margin:5px 0}.summary .sub{font-size:11px;color:#d5e0d7}
+.item-row{display:flex;gap:11px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.item-row:last-child{border:0}.item-icon{width:52px;height:52px;background:var(--sage);border-radius:13px;display:grid;place-items:center;font-size:23px}.item-info{flex:1;min-width:0}.item-info b{display:block;font-size:13px}.item-info small{color:var(--muted);font-size:11px}.item-price{font-size:13px;font-weight:800;text-align:right}
+.badge{display:inline-block;border-radius:20px;padding:4px 8px;background:var(--sage);color:var(--green);font-size:10px;font-weight:800}.warn{background:#fff3e3;color:#94601f}
+.product-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.product-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:10px}.product-card .thumb{width:100%;height:115px;margin-bottom:9px}.product-card h3{font-size:13px;margin:0 0 4px}.product-card small{color:var(--muted);font-size:10px}.product-card .price{font-size:14px}
+.saved{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}.saved:last-child{border:0}.empty{text-align:center;padding:36px 15px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin:9px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);height:75px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);background:#ffffffed;backdrop-filter:blur(16px);border-top:1px solid var(--line);z-index:10}
+nav button{border:0;background:none;color:#89928b;font-size:10px;font-weight:650;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}nav button span{font-size:19px}nav button.active{color:var(--forest);font-weight:850}
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#202722;color:white;padding:11px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:20;white-space:nowrap}.toast.show{opacity:1}
+@media(min-width:600px){body{padding:24px 0}.app{border-radius:28px;overflow:hidden;min-height:850px}nav{bottom:24px;border-radius:0 0 28px 28px}}
+</style></head><body><div class="app">
+<header><div class="brand">camp<span>pick</span>.</div><button class="head-action" aria-label="검색" onclick="go('products')">⌕</button></header>
+<main>
+<section id="home" class="screen active">
+<div class="hero"><div class="eyebrow" style="color:#c5d9c9">OUTDOOR CURATION · 2026</div><h1>떠나는 순간부터<br>준비는 가볍게.</h1><p>인원과 계절, 예산에 맞춰<br>캠핑 장비를 한 번에 구성해요.</p><button class="btn-light" onclick="go('builder')">내 캠핑 세트 만들기 →</button></div>
+<div class="section-head"><h2>어떤 여행을 준비하세요?</h2></div>
+<div class="mode-grid"><button class="mode-card" onclick="preset('camping')"><span class="emoji">⛺</span><strong>캠핑</strong><small>텐트부터 취사까지</small></button><button class="mode-card" onclick="preset('car')"><span class="emoji">🚙</span><strong>차박</strong><small>차 안에서 편안하게</small></button></div>
+<div class="section-head"><h2>카테고리 둘러보기</h2><button onclick="go('products')">전체 보기</button></div>
+<div class="chips"><button class="chip" onclick="filterProducts('침낭')">침낭</button><button class="chip" onclick="filterProducts('매트')">매트</button><button class="chip" onclick="filterProducts('의자')">체어</button><button class="chip" onclick="filterProducts('조명')">조명</button><button class="chip" onclick="filterProducts('취사')">취사</button></div>
+<div class="section-head"><h2>시즌 추천 구성</h2><span class="badge">샘플 카탈로그</span></div>
+<div class="feature-card" onclick="go('builder')"><div class="thumb">🏕️</div><div><h3>주말 2인 베이직 캠핑</h3><p>텐트 · 침낭 · 매트 · 조명<br>조건을 바꿔 나만의 구성으로</p><div class="price">예산에 맞춰 구성하기</div></div></div>
+</section>
+<section id="builder" class="screen">
+<div class="eyebrow">SET BUILDER · 01</div><h1 class="page-title">나에게 맞는 세트</h1><p class="page-desc">여행 조건을 알려주면 필요한 장비를 조합해요.</p>
+<div class="panel">
+<div class="form-row"><label class="field-label">여행 방식</label><div class="seg"><button id="campBtn" class="active" onclick="setMode('camping')">⛺ 캠핑</button><button id="carBtn" onclick="setMode('car')">🚙 차박</button></div></div>
+<div class="form-row"><label class="field-label">함께하는 인원</label><div class="stepper"><button onclick="step(-1)">−</button><strong><span id="persons">2</span>명</strong><button onclick="step(1)">＋</button></div></div>
+<div class="form-row"><label class="field-label" for="season">계절</label><select id="season"><option value="spring">봄·가을</option><option value="summer">여름</option><option value="winter">겨울</option></select></div>
+<div class="form-row"><label class="field-label" for="budget">전체 예산</label><input id="budget" type="number" min="1" step="10000" value="400000"><small style="color:var(--muted)">원 단위로 입력해 주세요.</small></div>
+<button class="primary" onclick="buildSet()">추천 세트 구성하기 →</button>
+</div><div class="notice">온도·계절 필터는 샘플 데이터에 적용된 예시 규칙입니다. 실제 야외 안전을 보증하지 않으며 제조사 스펙과 현장 기온을 별도로 확인하세요.</div>
+</section>
+<section id="result" class="screen">
+<div class="eyebrow">YOUR CURATED SET</div><h1 class="page-title">추천 구성 결과</h1><p class="page-desc" id="resultDesc">조건에 맞춘 장비 구성을 확인하세요.</p>
+<div class="summary"><small>예상 구성 금액 · 샘플 데이터 기준</small><strong id="total">₩ 0</strong><div class="sub" id="discountText">묶음 할인 적용 전</div></div>
+<div id="warnings"></div><div class="panel"><div class="section-head" style="margin:0 0 4px"><h2>구성 장비</h2><span class="badge" id="itemCount">0개</span></div><div id="items"></div></div>
+<button class="primary" onclick="saveSet()">이 구성 보관함에 저장</button><button class="secondary" style="width:100%;margin-top:9px" onclick="go('builder')">조건 다시 설정</button>
+</section>
+<section id="products" class="screen">
+<div class="eyebrow">GEAR CATALOG</div><h1 class="page-title">장비 둘러보기</h1><p class="page-desc">카테고리별 샘플 상품을 확인하세요.</p>
+<input type="text" id="search" placeholder="상품명 검색" oninput="renderProducts()"><div class="chips" style="margin:12px 0"><button class="chip active" onclick="filterProducts('전체')">전체</button><button class="chip" onclick="filterProducts('침낭')">침낭</button><button class="chip" onclick="filterProducts('매트')">매트</button><button class="chip" onclick="filterProducts('의자')">의자</button><button class="chip" onclick="filterProducts('조명')">조명</button><button class="chip" onclick="filterProducts('취사')">취사</button></div>
+<div class="product-grid" id="productGrid"></div><div class="notice">표시 상품과 가격은 UI 시연용 예시입니다. 실제 판매 상품·재고·가격과 연동되어 있지 않습니다.</div>
+</section>
+<section id="saved" class="screen">
+<div class="eyebrow">MY COLLECTION</div><h1 class="page-title">보관함</h1><p class="page-desc">저장한 캠핑 구성을 다시 확인할 수 있어요.</p><div class="panel" id="savedList"></div>
+</section>
+<section id="mypage" class="screen">
+<div class="eyebrow">ACCOUNT & SETTINGS</div><h1 class="page-title">마이 페이지</h1><p class="page-desc">서비스 정보와 데이터 설정</p>
+<div class="panel"><div class="saved"><b>캠프픽 이용 안내</b><span>›</span></div><div class="saved"><b>샘플 데이터 정책</b><span>›</span></div><div class="saved"><b>개인정보 처리 안내</b><span>›</span></div><div class="saved"><b>저장 데이터 초기화</b><button class="secondary" onclick="clearSaved()">초기화</button></div></div>
+<div class="notice">현재 화면은 프런트엔드 컨셉 프로토타입입니다. 회원 인증, 결제, 실제 상품 구매 및 외부몰 재고 연동은 구현되어 있지 않습니다.</div>
+</section>
+</main>
+<nav>
+<button class="active" data-tab="home" onclick="go('home')"><span>⌂</span>홈</button>
+<button data-tab="builder" onclick="go('builder')"><span>✳</span>세트 만들기</button>
+<button data-tab="products" onclick="go('products')"><span>▦</span>상품</button>
+<button data-tab="saved" onclick="go('saved')"><span>♡</span>보관함</button>
+<button data-tab="mypage" onclick="go('mypage')"><span>◯</span>마이</button>
+</nav><div class="toast" id="toast"></div></div>
+<script>
+const catalog=[
+{id:'t1',name:'예시 2인 텐트',category:'텐트',price:89000,cost:60000,stock:10,capacity:2,seasons:['spring','summer'],icon:'⛺'},
+{id:'t2',name:'예시 4인 텐트',category:'텐트',price:159000,cost:110000,stock:6,capacity:4,seasons:['spring','summer','winter'],icon:'⛺'},
+{id:'s1',name:'예시 침낭 (여름용)',category:'침낭',price:25000,cost:15000,stock:30,comfort_c:15,icon:'🛏️'},
+{id:'s2',name:'예시 침낭 (3계절)',category:'침낭',price:49000,cost:30000,stock:20,comfort_c:3,icon:'🛏️'},
+{id:'s3',name:'예시 침낭 (동계)',category:'침낭',price:89000,cost:55000,stock:8,comfort_c:-8,icon:'🛏️'},
+{id:'m1',name:'예시 에어매트',category:'매트',price:19000,cost:12000,stock:40,icon:'▰'},
+{id:'m2',name:'예시 두툼 매트',category:'매트',price:45000,cost:28000,stock:15,icon:'▰'},
+{id:'c1',name:'예시 접이식 의자',category:'의자',price:15000,cost:9000,stock:50,icon:'🪑'},
+{id:'l1',name:'예시 LED 랜턴',category:'조명',price:11000,cost:6000,stock:50,icon:'🏮'},
+{id:'k1',name:'예시 가스버너 세트',category:'취사',price:23000,cost:14000,stock:25,icon:'♨️'},
+{id:'k2',name:'예시 코펠 세트',category:'취사',price:49000,cost:30000,stock:12,icon:'🍲'},
+{id:'h1',name:'예시 차량용 햇빛가리개',category:'햇빛가리개',price:14000,cost:8000,stock:3,icon:'🚙'}];
+let mode='camping',persons=2,activeFilter='전체',currentItems=[],currentTotal=0;
+const won=n=>'₩ '+Math.round(n).toLocaleString('ko-KR');
+function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='products')renderProducts();if(id==='saved')renderSaved();window.scrollTo({top:0,behavior:'smooth'})}
+function setMode(m){mode=m;document.getElementById('campBtn').classList.toggle('active',m==='camping');document.getElementById('carBtn').classList.toggle('active',m==='car')}
+function preset(m){setMode(m);go('builder')}
+function step(n){persons=Math.max(1,Math.min(12,persons+n));document.getElementById('persons').textContent=persons}
+function seasonTemp(s){return s==='summer'?15:s==='winter'?-5:5}
+function buildSet(){
+ const budget=Number(document.getElementById('budget').value),season=document.getElementById('season').value;
+ if(!Number.isFinite(budget)||budget<=0){toast('예산을 1원 이상 입력하세요.');return}
+ const cats=mode==='camping'?['텐트','침낭','매트','의자','조명','취사']:['침낭','매트','의자','조명','취사','햇빛가리개'];
+ const chosen=[];let warnings=[];
+ for(const cat of cats){
+  let candidates=catalog.filter(p=>p.category===cat&&p.stock>=(['침낭','매트','의자'].includes(cat)?persons:1));
+  if(cat==='텐트')candidates=candidates.filter(p=>p.capacity>=persons&&p.seasons.includes(season));
+  if(cat==='침낭')candidates=candidates.filter(p=>p.comfort_c<=seasonTemp(season));
+  candidates.sort((a,b)=>a.price-b.price);
+  if(!candidates.length){warnings.push(cat+' 조건에 맞는 상품이 없습니다.');continue}
+  const p=candidates[0],qty=['침낭','매트','의자'].includes(cat)?persons:1;chosen.push({...p,qty});
+ }
+ let subtotal=chosen.reduce((s,p)=>s+p.price*p.qty,0);
+ // Replace with more expensive eligible products only while within budget.
+ for(let i=0;i<chosen.length;i++){
+  const old=chosen[i],qty=old.qty;
+  const candidates=catalog.filter(p=>p.category===old.category&&p.id!==old.id&&p.stock>=qty&&(p.category!=='텐트'||(p.capacity>=persons&&p.seasons.includes(season)))&&(p.category!=='침낭'||p.comfort_c<=seasonTemp(season))).sort((a,b)=>a.price-b.price);
+  for(const alt of candidates){const next=subtotal-old.price*qty+alt.price*qty;if(next<=budget){chosen[i]={...alt,qty};subtotal=next}}
+ }
+ const discount=chosen.length>=4?Math.round(subtotal*.05):0,total=subtotal-discount;
+ if(total>budget)warnings.unshift('최저 조건 구성도 예산을 초과합니다. 최저 예상가 '+won(total)+' · 예산을 '+won(total-budget)+' 늘려야 합니다.');
+ chosen.forEach(p=>{if(p.stock-p.qty<3)warnings.push(p.name+' 잔여 재고가 3개 미만입니다.')});
+ const cost=chosen.reduce((s,p)=>s+p.cost*p.qty,0),margin=total?((total-cost-discount)/total)*100:0;
+ if(margin<10)warnings.push('예상 마진이 기준 10% 미만입니다.');
+ currentItems=chosen;currentTotal=total;
+ document.getElementById('resultDesc').textContent=(mode==='camping'?'캠핑':'차박')+' · '+persons+'명 · '+document.getElementById('season').selectedOptions[0].text+' 구성';
+ document.getElementById('total').textContent=won(total);
+ document.getElementById('discountText').textContent='상품 합계 '+won(subtotal)+' · 묶음 할인 '+won(discount);
+ document.getElementById('itemCount').textContent=chosen.length+'개';
+ document.getElementById('items').innerHTML=chosen.map(p=>`<div class="item-row"><div class="item-icon">${p.icon}</div><div class="item-info"><b>${p.name}</b><small>${p.category} · ${p.qty}개 · 재고 ${p.stock}개</small></div><div class="item-price">${won(p.price*p.qty)}</div></div>`).join('')||'<div class="empty">조건에 맞는 상품이 없습니다.</div>';
+ document.getElementById('warnings').innerHTML=warnings.map(w=>`<div class="notice">${w}</div>`).join('');
+ go('result');
+}
+function saveSet(){
+ if(!currentItems.length){toast('저장할 구성이 없습니다.');return}
+ const arr=JSON.parse(localStorage.getItem('campPickSets')||'[]');
+ arr.unshift({id:Date.now(),mode,persons,total:currentTotal,items:currentItems,created:new Date().toLocaleDateString('ko-KR')});
+ localStorage.setItem('campPickSets',JSON.stringify(arr));toast('보관함에 저장했습니다.');go('saved');
+}
+function renderSaved(){
+ const arr=JSON.parse(localStorage.getItem('campPickSets')||'[]'),el=document.getElementById('savedList');
+ el.innerHTML=arr.length?arr.map(s=>`<div class="saved"><div><b>${s.mode==='camping'?'캠핑':'차박'} · ${s.persons}명</b><div style="font-size:11px;color:var(--muted);margin-top:5px">${s.created} · ${s.items.length}개 상품 · ${won(s.total)}</div></div><button class="secondary" onclick="loadSaved(${s.id})">열기</button></div>`).join(''):'<div class="empty">♡<b>아직 저장한 세트가 없어요.</b>조건을 입력해 나만의 구성을 만들어 보세요.</div>';
+}
+function loadSaved(id){const s=JSON.parse(localStorage.getItem('campPickSets')||'[]').find(x=>x.id===id);if(!s)return;mode=s.mode;persons=s.persons;currentItems=s.items;currentTotal=s.total;document.getElementById('persons').textContent=persons;document.getElementById('total').textContent=won(s.total);document.getElementById('items').innerHTML=s.items.map(p=>`<div class="item-row"><div class="item-icon">${p.icon}</div><div class="item-info"><b>${p.name}</b><small>${p.category} · ${p.qty}개</small></div><div class="item-price">${won(p.price*p.qty)}</div></div>`).join('');document.getElementById('discountText').textContent='저장한 구성';document.getElementById('itemCount').textContent=s.items.length+'개';document.getElementById('warnings').innerHTML='';go('result')}
+function clearSaved(){localStorage.removeItem('campPickSets');renderSaved();toast('로컬 저장 데이터를 초기화했습니다.')}
+function filterProducts(cat){activeFilter=cat;go('products');renderProducts()}
+function renderProducts(){
+ const q=(document.getElementById('search')?.value||'').toLowerCase();
+ const arr=catalog.filter(p=>(activeFilter==='전체'||p.category===activeFilter)&&(p.name.toLowerCase().includes(q)));
+ document.getElementById('productGrid').innerHTML=arr.map(p=>`<div class="product-card"><div class="thumb">${p.icon}</div><h3>${p.name}</h3><small>${p.category} · 예시 재고 ${p.stock}</small><div class="price">${won(p.price)}</div></div>`).join('')||'<div class="empty">검색 결과가 없습니다.</div>';
+}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1900)}
+renderProducts();renderSaved();
+</script></body></html>
